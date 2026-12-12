@@ -1,0 +1,114 @@
+{
+  "name": "local-pr",
+  "displayName": "LocalPR",
+  "description": "Local LLM code review for VSCode: offline pull request reviewer with your own rules and inline fixes. Fully private, runs on Ollama.",
+  "version": "0.1.0",
+  "publisher": "localpr",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/localpr/local-pr"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "ai",
+    "llm",
+    "ollama",
+    "code-review",
+    "privacy",
+    "local",
+    "review"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:localpr.reviewCurrentFile",
+    "onCommand:localpr.reviewWorkspace",
+    "onCommand:localpr.openRules",
+    "onCommand:localpr.configure",
+    "workspaceContains:.localpr/rules.md"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "localpr.reviewCurrentFile",
+        "title": "LocalPR: Review Current File",
+        "category": "LocalPR"
+      },
+      {
+        "command": "localpr.reviewWorkspace",
+        "title": "LocalPR: Review Workspace Changes",
+        "category": "LocalPR"
+      },
+      {
+        "command": "localpr.openRules",
+        "title": "LocalPR: Open Custom Rules",
+        "category": "LocalPR"
+      },
+      {
+        "command": "localpr.configure",
+        "title": "LocalPR: Configure Settings",
+        "category": "LocalPR"
+      }
+    ],
+    "configuration": {
+      "title": "LocalPR",
+      "properties": {
+        "localPr.model": {
+          "type": "string",
+          "default": "llama3",
+          "description": "Ollama model to use (e.g. llama3, mistral, phi3). Must be pulled locally."
+        },
+        "localPr.rulesPath": {
+          "type": "string",
+          "default": ".localpr/rules.md",
+          "description": "Relative path to project-specific rules file."
+        },
+        "localPr.temperature": {
+          "type": "number",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Temperature for generation (lower = more deterministic)."
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "localpr.reviewCurrentFile",
+          "group": "navigation",
+          "when": "editorTextFocus"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "localpr.reviewCurrentFile",
+          "group": "1_modification",
+          "when": "editorTextFocus"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "watch": "npm run build -- --watch",
+    "package": "npm run build && vsce package",
+    "test": "npm run build && mocha"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
+    "esbuild": "^0.19.11",
+    "mocha": "^10.2.0",
+    "sinon": "^17.0.1",
+    "typescript": "^5.3.3"
+  }
+}

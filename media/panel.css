@@ -1,0 +1,341 @@
+/*
+  LocalPR Review Panel – Swiss Minimal Stylesheet
+  Follows strict Swiss/International Typography principles:
+  • White/off-white canvas (#f8f7f4)
+  • Single accent: #e11d48
+  • Strict 12-column grid foundation (used via container + sub-grids)
+  • Large confident grotesk headings (Space Grotesk)
+  • Clean Inter body text
+  • Thin hairline rules (#e5e5e5)
+  • Square corners, zero shadows, zero gradients
+  • High contrast, accessible focus states
+  • Responsive down to mobile (single-column on narrow viewports)
+*/
+
+:root {
+  --accent: #e11d48;
+  --bg: #f8f7f4;
+  --hairline: #e5e5e5;
+  --text: #111111;
+  --text-light: #555555;
+  --grid-gap: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.grotesk {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+/* 12-column container */
+.container {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+header {
+  grid-column: 1 / -1;
+  background: white;
+  border-bottom: 1px solid var(--hairline);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filename {
+  font-size: 15px;
+  color: var(--text-light);
+  font-family: ui-monospace, monospace;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+h1 {
+  grid-column: 1 / -1;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+.subtitle {
+  grid-column: 1 / -1;
+  color: var(--text-light);
+  margin-bottom: 32px;
+  font-size: 15px;
+}
+
+/* Summary stats – occupies full width but uses internal 12-col alignment */
+.summary {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.stat {
+  background: white;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.error .stat-value { color: #e11d48; }
+.warning .stat-value { color: #d97706; }
+.info .stat-value { color: #1e40af; }
+
+.filters {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 16px;
+}
+
+.filter-btn {
+  padding: 6px 18px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  background: white;
+  border: 1px solid var(--hairline);
+  cursor: pointer;
+  transition: all 0.1s linear;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.findings-header {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-light);
+}
+
+/* Comment cards */
+.comment {
+  grid-column: 1 / -1;
+  background: white;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  background: #fdfaf7;
+  border-bottom: 1px solid var(--hairline);
+  gap: 16px;
+}
+
+.line-number {
+  background: #f1ede7;
+  color: #444;
+  font-family: ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 600;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.1s linear;
+}
+
+.line-number:hover {
+  background: #e6d9cc;
+}
+
+.severity {
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.severity-error { background: #fee2e2; color: #b91c1c; }
+.severity-warning { background: #fef3c7; color: #92400e; }
+.severity-info { background: #dbeafe; color: #1e40af; }
+
+.message {
+  font-weight: 600;
+  flex: 1;
+  font-size: 15px;
+}
+
+.comment-body {
+  padding: 20px;
+}
+
+.suggestion {
+  color: var(--text-light);
+  margin-bottom: 20px;
+  font-size: 14.5px;
+}
+
+.fix-header {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+pre {
+  background: #f8f7f4;
+  border: 1px solid var(--hairline);
+  padding: 14px;
+  border-radius: 3px;
+  font-size: 13px;
+  overflow-x: auto;
+  margin: 0 0 16px;
+  white-space: pre;
+  font-family: ui-monospace, monospace;
+}
+
+.btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.1s linear;
+}
+
+.btn:hover {
+  background: #9f1239;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--text);
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-light);
+}
+
+.empty svg {
+  width: 52px;
+  height: 52px;
+  opacity: 0.15;
+  margin-bottom: 16px;
+}
+
+.hairline {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--hairline);
+  margin: 48px 0;
+}
+
+.footer {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+  padding: 20px 0;
+}
+
+/* Focus states for accessibility */
+button:focus-visible,
+.line-number:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Responsive – collapses to single column on small viewports */
+@media (max-width: 640px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+  
+  .container {
+    padding: 24px 16px;
+    gap: 16px;
+  }
+  
+  header {
+    padding: 12px 16px;
+  }
+}
